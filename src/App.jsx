@@ -2,25 +2,28 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Home from "./Home";
-import Veg from "./Veg";
-import NonVeg from "./NonVeg";
-import AboutUs from "./AboutUs";
-import Cart from "./Cart";
+import Home from "./pages/Home";
+import Veg from "./pages/Veg";
+import NonVeg from "./pages/NonVeg";
+import Drinks from "./pages/Drinks";
+import AboutUs from "./pages/AboutUs";
+import Cart from "./pages/Cart";
 
 function App() {
   let cartItems = useSelector((globalState) => globalState.cart);
 
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-[#f3f1e7] text-[#1a1a1a]">
+      <div className="app-shell">
         <Navbar cartCount={cartItems.length} />
 
-        <main className="flex-1">
+        <main className="app-main">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/veg" element={<Veg cartItems={cartItems} />} />
             <Route path="/nonveg" element={<NonVeg cartItems={cartItems} />} />
+            <Route path="/drinks" element={<Drinks cartItems={cartItems} />} />
+            <Route path="/aboutus" element={<AboutUs />} />
             <Route path="/cart" element={<Cart items={cartItems} />} />
           </Routes>
         </main>

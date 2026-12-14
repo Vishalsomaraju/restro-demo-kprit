@@ -41,3 +41,15 @@
 .font-helvetica {
   font-family: var(--font-sans);
 }
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+}
+
+.app-main {
+  flex: 1;
+}

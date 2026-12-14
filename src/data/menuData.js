@@ -609,7 +609,7 @@ export const eventsData = [
     id: "ev-01",
     date: "15 FEB",
     title: "Wine and dine 7-9 PM",
-    price: "$50",
+    price: "₹50",
     description:
       "An intimate four-course coastal tasting paired with biodynamic coastal whites and cellar-aged reds.",
   },
@@ -617,8 +617,191 @@ export const eventsData = [
     id: "ev-02",
     date: "16 FEB",
     title: "Culinary workshop 4-6 PM",
-    price: "$65",
+    price: "₹65",
     description:
       "Learn the art of crafting fresh pasta and balancing coastal sauces from scratch in our interactive kitchen.",
+  },
+];
+
+export const drinksMenu = [
+  {
+    id: "d-01",
+    name: "Coastal Yuzu Negroni",
+    category: "Signature Cocktails",
+    price: 18,
+    prepTime: "4 min",
+    calories: 165,
+    spiceLevel: "Mild",
+    isSignature: true,
+    tags: ["Gin", "Citrus"],
+    description:
+      "Small-batch botanical gin stirred with Japanese yuzu liqueur, dry vermouth, and expressed grapefruit peel.",
+    image:
+      "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-02",
+    name: "Smoked Sea Salt Paloma",
+    category: "Signature Cocktails",
+    price: 17,
+    prepTime: "5 min",
+    calories: 155,
+    spiceLevel: "Medium",
+    isSignature: true,
+    tags: ["Tequila", "Smoky"],
+    description:
+      "Blanco agave tequila, fresh ruby grapefruit, charred lime, and a smoked Maldon sea salt rim.",
+    image:
+      "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-03",
+    name: "Saffron & Fig Old Fashioned",
+    category: "Signature Cocktails",
+    price: 19,
+    prepTime: "5 min",
+    calories: 190,
+    spiceLevel: "Mild",
+    isSignature: false,
+    tags: ["Bourbon", "Spiced"],
+    description:
+      "Kentucky bourbon infused with roasted mission fig, Spanish saffron bitters, and hand-carved crystal ice.",
+    image:
+      "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-04",
+    name: "Fennel & Elderflower Spritz",
+    category: "Signature Cocktails",
+    price: 16,
+    prepTime: "4 min",
+    calories: 140,
+    spiceLevel: "Mild",
+    isSignature: false,
+    tags: ["Sparkling", "Herbal"],
+    description:
+      "Crisp Franciacorta brut layered over wild elderflower cordial, crushed fennel frond, and soda.",
+    image:
+      "https://images.unsplash.com/photo-1560512823-829485b8bf24?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-05",
+    name: "Blood Orange & Rosemary Tonic",
+    category: "Zero-Proof",
+    price: 12,
+    prepTime: "3 min",
+    calories: 85,
+    spiceLevel: "Mild",
+    isSignature: true,
+    tags: ["Zero-Proof", "Botanical"],
+    description:
+      "Cold-pressed Sicilian blood orange shaken with smoked rosemary syrup and artisanal quinine tonic.",
+    image:
+      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-06",
+    name: "Cucumber & Mint Agua Fresca",
+    category: "Zero-Proof",
+    price: 11,
+    prepTime: "3 min",
+    calories: 70,
+    spiceLevel: "Mild",
+    isSignature: false,
+    tags: ["Zero-Proof", "Refreshing"],
+    description:
+      "Persian cucumber juice, muddled garden mint, key lime, and a whisper of sea salt.",
+    image:
+      "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-07",
+    name: "Spiced Hibiscus & Ginger Fizz",
+    category: "Zero-Proof",
+    price: 12,
+    prepTime: "4 min",
+    calories: 95,
+    spiceLevel: "Medium",
+    isSignature: false,
+    tags: ["Zero-Proof", "Spiced"],
+    description:
+      "Steeped dried hibiscus petals, house-pressed ginger root, star anise, and sparkling mineral water.",
+    image:
+      "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-08",
+    name: "Assyrtiko Santorini (Glass)",
+    category: "Coastal Wines",
+    price: 20,
+    prepTime: "2 min",
+    calories: 125,
+    spiceLevel: "Mild",
+    isSignature: true,
+    tags: ["White Wine", "Mineral"],
+    description:
+      "Volcanic island white with razor-sharp acidity, preserved lemon, and saline sea-spray finish.",
+    image:
+      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-09",
+    name: "Albariño Rías Baixas (Glass)",
+    category: "Coastal Wines",
+    price: 18,
+    prepTime: "2 min",
+    calories: 120,
+    spiceLevel: "Mild",
+    isSignature: false,
+    tags: ["White Wine", "Crisp"],
+    description:
+      "Aromatic Galician white bursting with white peach, honeysuckle, and wet slate minerality.",
+    image:
+      "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-10",
+    name: "Chilled Pinot Noir, Sonoma Coast",
+    category: "Coastal Wines",
+    price: 22,
+    prepTime: "2 min",
+    calories: 130,
+    spiceLevel: "Mild",
+    isSignature: false,
+    tags: ["Red Wine", "Cellar"],
+    description:
+      "Lightly chilled maritime Pinot Noir with wild strawberry, rose petal, and coastal forest floor.",
+    image:
+      "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-11",
+    name: "Cold Brew & Cardamom Cream",
+    category: "Coffee & Tea",
+    price: 9,
+    prepTime: "3 min",
+    calories: 90,
+    spiceLevel: "Mild",
+    isSignature: false,
+    tags: ["Coffee", "Artisan"],
+    description:
+      "18-hour single-origin cold brew topped with lightly sweetened green cardamom oat cream.",
+    image:
+      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "d-12",
+    name: "Ceremonial Uji Matcha Latte",
+    category: "Coffee & Tea",
+    price: 10,
+    prepTime: "4 min",
+    calories: 110,
+    spiceLevel: "Mild",
+    isSignature: false,
+    tags: ["Tea", "Organic"],
+    description:
+      "First-harvest Kyoto ceremonial matcha hand-whisked with steamed almond-oat milk and raw honey.",
+    image:
+      "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80",
   },
 ];
