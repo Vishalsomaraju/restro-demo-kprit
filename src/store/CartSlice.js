@@ -40,6 +40,9 @@ let cartSlice = createSlice({
         (item) => item.id !== action.payload && item.name !== action.payload,
       );
     },
+    clearCart: () => {
+      return [];
+    },
   },
 });
 
@@ -48,6 +51,7 @@ export const {
   incrementQuantity,
   decrementQuantity,
   removeFromCart,
+  clearCart,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

@@ -2,16 +2,22 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-radius: 1rem;
-  border: 1px solid rgba(26, 26, 26, 0.12);
-  background-color: rgba(235, 232, 220, 0.35);
-  padding: 1rem;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  border-radius: 1.25rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--glass-shadow);
+  padding: clamp(1rem, 1.8vw, 1.25rem);
+  transition: transform 240ms var(--ease-out-expo), border-color 200ms ease, box-shadow 240ms ease;
 }
 
 .product-card:hover {
-  border-color: rgba(26, 26, 26, 0.35);
-  background-color: rgba(235, 232, 220, 0.7);
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 20px 44px -18px rgba(26, 26, 26, 0.22);
 }
 
 .product-card-media {
@@ -22,15 +28,15 @@
 }
 
 .product-card-img {
-  height: 14rem;
+  height: clamp(12.5rem, 22vw, 14.5rem);
   width: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 500ms var(--ease-out-expo);
 }
 
 .product-card:hover .product-card-img {
-  transform: scale(1.05);
+  transform: scale(1.045);
 }
 
 .product-card-badge-left {
@@ -41,14 +47,21 @@
 
 .product-card-category-pill {
   border-radius: 9999px;
-  background-color: rgba(243, 241, 231, 0.92);
-  padding: 0.25rem 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(243, 241, 231, 0.48) 100%
+  );
+  padding: 0.25rem 0.6875rem;
   font-size: 0.625rem;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--ink);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 12px -4px rgba(0, 0, 0, 0.2);
 }
 
 .product-card-signature-pill {
@@ -77,7 +90,7 @@
 }
 
 .product-card-title {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.35;
@@ -96,7 +109,7 @@
 .product-card-desc {
   margin-top: 0.5rem;
   font-size: 0.875rem;
-  line-height: 1.625;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
@@ -140,21 +153,28 @@
   align-items: center;
   gap: 0.375rem;
   border-radius: 9999px;
-  padding: 0.375rem 0.875rem;
+  padding: 0.4375rem 0.9375rem;
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.025em;
-  border: 1px solid rgba(26, 26, 26, 0.3);
-  background: transparent;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   color: var(--ink);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 140ms var(--ease-out-expo), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .product-add-btn:hover {
   background-color: var(--ink);
   border-color: var(--ink);
   color: var(--bg-cream);
+}
+
+.product-add-btn:active {
+  transform: scale(0.96);
 }
 
 .product-add-btn.in-cart {

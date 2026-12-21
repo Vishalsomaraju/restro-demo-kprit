@@ -48,6 +48,7 @@ function Home() {
           <img
             src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1600&q=85"
             alt="Chilled oysters and champagne at Coral Cove"
+            fetchPriority="high"
             className="home-hero-img"
           />
           <div className="home-hero-scrim" />
@@ -67,7 +68,7 @@ function Home() {
             </p>
 
             <div className="home-hero-actions">
-              <Link to="/veg" className="home-btn-light">
+              <Link to="/veg" className="home-btn-glass">
                 <Leaf size={14} />
                 <span>Veg Menu (20)</span>
               </Link>
@@ -132,6 +133,7 @@ function Home() {
                   <img
                     src={dish.image}
                     alt={dish.name}
+                    loading="lazy"
                     className="home-featured-img"
                   />
                 </div>
@@ -159,6 +161,7 @@ function Home() {
                 <img
                   src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"
                   alt="Warm sunlit interior of Coral Cove restaurant"
+                  loading="lazy"
                   className="home-about-img"
                 />
               </div>

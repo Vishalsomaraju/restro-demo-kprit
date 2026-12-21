@@ -8,6 +8,7 @@ import {
   Leaf,
   Drumstick,
   Wine,
+  UserPlus,
 } from "lucide-react";
 import "./css/navbar.css";
 
@@ -44,19 +45,18 @@ function Navbar({ cartCount = 0 }) {
               >
                 <Icon size={15} strokeWidth={1.7} />
                 <span>{item.label}</span>
+                {item.to === "/cart" && (
+                  <span className="navbar-count-badge">{cartCount}</span>
+                )}
               </NavLink>
             );
           })}
         </nav>
 
         <div className="navbar-controls">
-          <Link
-            to="/cart"
-            aria-label={`View cart (${cartCount} items)`}
-            className="navbar-cart-pill"
-          >
-            <ShoppingBag size={15} strokeWidth={1.7} />
-            <span>{cartCount}</span>
+          <Link to="/signup" className="navbar-cart-pill">
+            <UserPlus size={15} strokeWidth={1.7} />
+            <span>Sign Up</span>
           </Link>
 
           <button
@@ -90,9 +90,7 @@ function Navbar({ cartCount = 0 }) {
                   <Icon size={17} strokeWidth={1.7} />
                   <span>
                     {item.label}
-                    {item.to === "/cart" && cartCount > 0
-                      ? ` (${cartCount})`
-                      : ""}
+                    {item.to === "/cart" ? ` (${cartCount})` : ""}
                   </span>
                 </NavLink>
               );

@@ -68,6 +68,11 @@ function ProductCard({ item, index = 0, cartItems = [] }) {
         <button
           type="button"
           onClick={handleAdd}
+          aria-label={
+            quantity > 0
+              ? `Add another ${item.name} to cart (${quantity} in cart)`
+              : `Add ${item.name} to cart`
+          }
           className={`product-add-btn ${quantity > 0 ? "in-cart" : ""}`}
         >
           {quantity > 0 ? (

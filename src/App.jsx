@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -6,8 +6,24 @@ import Home from "./pages/Home";
 import Veg from "./pages/Veg";
 import NonVeg from "./pages/NonVeg";
 import Drinks from "./pages/Drinks";
-import AboutUs from "./pages/AboutUs";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import SignUp from "./pages/SignUp";
+
+function NotFound() {
+  return (
+    <section className="not-found-section">
+      <h1 className="not-found-title">Page not found</h1>
+      <p className="not-found-copy">
+        The page you requested is unavailable. Return to the Coral Cove menu to
+        continue browsing.
+      </p>
+      <Link to="/" className="not-found-link">
+        Back to Home
+      </Link>
+    </section>
+  );
+}
 
 function App() {
   let cartItems = useSelector((globalState) => globalState.cart);
@@ -15,16 +31,22 @@ function App() {
   return (
     <BrowserRouter>
       <div className="app-shell">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+
         <Navbar cartCount={cartItems.length} />
 
-        <main className="app-main">
+        <main id="main-content" className="app-main">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/veg" element={<Veg cartItems={cartItems} />} />
             <Route path="/nonveg" element={<NonVeg cartItems={cartItems} />} />
             <Route path="/drinks" element={<Drinks cartItems={cartItems} />} />
-            <Route path="/aboutus" element={<AboutUs />} />
             <Route path="/cart" element={<Cart items={cartItems} />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
 
