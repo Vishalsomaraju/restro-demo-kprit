@@ -210,11 +210,14 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1px solid var(--ink);
-  background: transparent;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--glass-shadow);
   color: var(--ink);
   cursor: pointer;
-  transition: transform 140ms var(--ease-out-expo), background-color 180ms ease, color 180ms ease;
+  transition: transform 140ms var(--ease-out-expo), background 180ms ease, color 180ms ease;
 }
 
 .navbar-mobile-btn:hover {
@@ -233,8 +236,10 @@
 }
 
 .navbar-drawer {
-  border-top: 1px solid rgba(26, 26, 26, 0.12);
-  background-color: var(--bg-cream);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  background-color: rgba(243, 241, 231, 0.86);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
   padding: 1.5rem;
   animation: fadeUp 200ms var(--ease-out-expo) both;
 }

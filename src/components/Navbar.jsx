@@ -9,6 +9,7 @@ import {
   Drumstick,
   Wine,
   UserPlus,
+  User,
 } from "lucide-react";
 import "./css/navbar.css";
 
@@ -22,6 +23,13 @@ const navItems = [
 
 function Navbar({ cartCount = 0 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  function handleLogout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.reload();
+  }
 
   return (
     <header className="navbar-header">
@@ -54,10 +62,22 @@ function Navbar({ cartCount = 0 }) {
         </nav>
 
         <div className="navbar-controls">
-          <Link to="/signup" className="navbar-cart-pill">
-            <UserPlus size={15} strokeWidth={1.7} />
-            <span>Sign Up</span>
-          </Link>
+          {loggedInUser ? (
+            <>
+              <span className="navbar-user-pill">
+                Welcome <span>{loggedInUser.username}</span>
+              </span>
+              <button onClick={handleLogout} className="navbar-cart-pill">
+                <User size={15} strokeWidth={1.7} />
+                <span>Sign Out</span>
+              </button>
+            </>
+          ) : (
+            <Link to="/signin" className="navbar-cart-pill">
+              <UserPlus size={15} strokeWidth={1.7} />
+              <span>Sign In</span>
+            </Link>
+          )}
 
           <button
             type="button"

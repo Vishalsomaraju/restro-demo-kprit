@@ -72,11 +72,13 @@
 }
 
 .checkout-card {
-  border-radius: 1.125rem;
-  border: 1px solid rgba(26, 26, 26, 0.14);
-  background-color: var(--bg-elevated);
+  border-radius: 1.25rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
   padding: 1.75rem;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--glass-shadow);
 }
 
 .checkout-card-title {
@@ -182,8 +184,11 @@
   align-items: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 1px solid rgba(26, 26, 26, 0.3);
-  background: transparent;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: var(--glass-shadow);
   color: var(--ink);
   padding: 0.75rem 1.5rem;
   font-size: 0.75rem;
@@ -192,7 +197,7 @@
   letter-spacing: 0.14em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 150ms var(--ease-out-expo), background-color 180ms ease, color 180ms ease;
+  transition: transform 150ms var(--ease-out-expo), background 180ms ease, color 180ms ease;
 }
 
 .checkout-btn-secondary:hover {
