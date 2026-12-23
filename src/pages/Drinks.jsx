@@ -11,6 +11,7 @@ function Drinks({ cartItems = [] }) {
       <ToastContainer position="bottom-right" autoClose={2000} />
 
       <section className="menu-grid-section">
+        {/* Loops through every drink and creates a card for each one */}
         <div className="menu-grid">
           {drinksMenu.map((drink, index) => (
             <ProductCard

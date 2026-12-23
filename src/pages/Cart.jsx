@@ -12,14 +12,18 @@ import QrCode from "react-qr-code";
 function Cart() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  // Gets all items currently saved in the cart
   const items = useSelector((state) => state.cart);
 
+  // Removes every item from the cart at once and shows a notice
   const handleClearCart = () => {
     dispatch(clearCart());
     toast.info("Cart cleared");
   };
 
+  // Adds up the total number of plates across all dishes in the cart
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  // Calculates the final bill amount by multiplying each dish price by its quantity
   const grandTotal = items.reduce(
     (sum, item) => sum + Number(item.price) * item.quantity,
     0,
@@ -91,6 +95,7 @@ function Cart() {
                 Continue Shopping
               </Link>
             </aside>
+            {/* Creates a scannable UPI payment QR code with the exact total bill */}
             <QrCode
               value={`upi://pay?pa=7993779331@fam&pn=Coral%20Cove&tr=ORDER_ID&am=${grandTotal.toFixed(2)}&cu=INR`}
             />

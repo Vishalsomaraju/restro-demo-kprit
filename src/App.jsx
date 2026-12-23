@@ -11,6 +11,7 @@ import Checkout from "./pages/Checkout";
 import SignUp from "./pages/SignUp";
 import SignIn from "./pages/SignIn";
 
+// Shown when someone visits a web address that does not exist on this site
 function NotFound() {
   return (
     <section className="not-found-section">
@@ -27,9 +28,11 @@ function NotFound() {
 }
 
 function App() {
+  // Gets the current list of cart items from shared storage so we can pass it to the navbar and menu pages
   let cartItems = useSelector((globalState) => globalState.cart);
 
   return (
+    // Connects each URL path (like /veg or /cart) to the page that should appear on screen
     <BrowserRouter>
       <div className="app-shell">
         <a href="#main-content" className="skip-link">

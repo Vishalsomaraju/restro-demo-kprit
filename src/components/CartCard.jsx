@@ -14,17 +14,21 @@ function CartCard({ item, index }) {
   const itemKey = item.id || item.name;
   const quantity = item.quantity;
   const price = Number(item.price);
+  // Calculates the cost for this dish based on how many plates were ordered
   const itemTotal = price * quantity;
 
+  // Completely removes this dish from the cart and shows a notice
   const handleRemove = () => {
     dispatch(removeFromCart(itemKey));
     toast.info(`${item.name} removed from cart`);
   };
 
+  // Adds 1 more plate of this dish to the cart
   const handleIncrement = () => {
     dispatch(incrementQuantity(itemKey));
   };
 
+  // Takes 1 plate away, and shows a removal notice if it was the last one
   const handleDecrement = () => {
     if (quantity === 1) {
       toast.info(`${item.name} removed from cart`);

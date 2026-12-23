@@ -11,6 +11,7 @@ function Veg({ cartItems = [] }) {
       <ToastContainer position="bottom-right" autoClose={2000} />
 
       <section className="menu-grid-section">
+        {/* Loops through every vegetarian dish and creates a card for each one */}
         <div className="menu-grid">
           {vegMenu.map((dish, index) => (
             <ProductCard

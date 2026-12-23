@@ -5,17 +5,22 @@ import { LogIn } from "lucide-react";
 import "./css/signin.css";
 
 function SignIn() {
+  // Sets up form handling for email and password inputs
   const { register, handleSubmit, reset } = useForm();
   const navigate = useNavigate();
 
+  // Runs when the user clicks Sign In: checks if their email and password match a saved account
   let loginLogics = (loginData) => {
+    // Gets the list of signed-up users from browser storage
     const registeredUsers = JSON.parse(localStorage.getItem("users")) || [];
 
+    // Looks for a user whose email and password match what was typed
     const validUser = registeredUsers.find(
       (user) =>
         user.email === loginData.email && user.password === loginData.password,
     );
 
+    // If a match is found, saves them as the active user and takes them to the Veg menu
     if (validUser) {
       localStorage.setItem("loggedInUser", JSON.stringify(validUser));
       reset();

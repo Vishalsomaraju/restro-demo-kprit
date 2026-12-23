@@ -8,12 +8,14 @@ import "./css/productcard.css";
 function ProductCard({ item, index = 0, cartItems = [] }) {
   const dispatch = useDispatch();
 
+  // Checks if this dish is already in the cart so the button can show how many were added
   const cartEntry = cartItems.find(
     (cartItem) => cartItem.id === item.id || cartItem.name === item.name,
   );
   const quantity = cartEntry ? cartEntry.quantity : 0;
   const itemNumber = String(index + 1).padStart(2, "0");
 
+  // Sends this dish to the cart and pops up a short confirmation message
   const handleAdd = () => {
     dispatch(addToCart(item));
     toast.success(`${item.name} added to cart successfully!`);

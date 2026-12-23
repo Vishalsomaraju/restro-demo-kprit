@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import "./css/navbar.css";
 
+// List of links shown in the top navigation bar and mobile menu
 const navItems = [
   { to: "/", label: "Home", icon: House },
   { to: "/veg", label: "Veg", icon: Leaf },
@@ -22,10 +23,13 @@ const navItems = [
 ];
 
 function Navbar({ cartCount = 0 }) {
+  // Keeps track of whether the mobile drop-down menu is open or closed
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Checks browser storage to see if a user is currently signed in
   const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
+  // Signs the user out by clearing their saved login info and refreshing the page
   function handleLogout() {
     localStorage.removeItem("loggedInUser");
     window.location.reload();

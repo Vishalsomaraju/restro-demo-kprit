@@ -1,9 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+// Holds the list of items in the cart and the rules for changing them
 let cartSlice = createSlice({
   name: "cart",
   initialState: [],
   reducers: {
+    // Adds a dish to the cart, or increases its count by 1 if it is already there
     addToCart: (state, action) => {
       let existingItem = state.find(
         (item) =>
@@ -15,6 +17,7 @@ let cartSlice = createSlice({
         state.push({ ...action.payload, quantity: 1 });
       }
     },
+    // Increases the quantity of a dish already in the cart by 1
     incrementQuantity: (state, action) => {
       let existingItem = state.find(
         (item) => item.id === action.payload || item.name === action.payload,
@@ -23,6 +26,7 @@ let cartSlice = createSlice({
         existingItem.quantity += 1;
       }
     },
+    // Lowers the quantity by 1, or removes the dish completely if only 1 was left
     decrementQuantity: (state, action) => {
       let index = state.findIndex(
         (item) => item.id === action.payload || item.name === action.payload,
@@ -35,11 +39,13 @@ let cartSlice = createSlice({
         }
       }
     },
+    // Deletes a specific dish from the cart no matter how many were added
     removeFromCart: (state, action) => {
       return state.filter(
         (item) => item.id !== action.payload && item.name !== action.payload,
       );
     },
+    // Empties the entire cart back to zero items at once
     clearCart: () => {
       return [];
     },

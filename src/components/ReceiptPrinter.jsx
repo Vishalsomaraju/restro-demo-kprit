@@ -4,6 +4,7 @@ import "./css/receiptprinter.css";
 
 const ReceiptPrinterContext = createContext(null);
 
+// Creates the zigzag paper-tear pattern at the bottom of the printed receipt
 const receiptToothCount = 40;
 const receiptToothDepth = 4;
 const receiptToothPoints = Array.from(
@@ -16,6 +17,7 @@ const receiptToothPoints = Array.from(
 ).join(", ");
 const receiptClipPath = `polygon(0 0, 100% 0, 100% calc(100% - ${receiptToothDepth}px), ${receiptToothPoints})`;
 
+// Text shown on the printer screen for each step of printing
 const statusLabels = {
   processing: "Processing your order",
   printing: "Printing your receipt",
@@ -30,6 +32,7 @@ function useReceiptPrinter(component) {
   return context;
 }
 
+// Shares the current printing stage (processing, printing, complete) with all parts of the printer
 function ReceiptPrinterRoot({
   "aria-label": ariaLabel = "Receipt printer",
   children,
@@ -99,6 +102,7 @@ function ReceiptPrinterStatus({ children, className = "", ...props }) {
   );
 }
 
+// Slides the receipt paper out from inside the printer when printing starts
 function ReceiptPrinterOutput({ children, className = "", ...props }) {
   const { stage } = useReceiptPrinter("ReceiptPrinter.Output");
   const isVisible = stage !== "processing";

@@ -4,21 +4,24 @@ import { UserPlus } from "lucide-react";
 import "./css/signup.css";
 
 function SignUp() {
+  // Sets up form handling so we can read what the user types and clear the form afterward
   const { register, handleSubmit, reset } = useForm();
 
+  // Runs when the user clicks Sign Up: checks passwords and saves the new account in browser storage
   let signUpLogic = (userdata) => {
+    // Stops and warns the user if the two password boxes do not match
     if (userdata.password !== userdata.confirmPassword) {
       alert("Passwords do not match!");
       return;
     }
 
-    // get the users from local storage
+    // Loads existing registered users from browser storage (or starts an empty list)
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
-    // add the user to existing array
+    // Adds the new user to the list
     users.push(userdata);
 
-    // set the data to localStorage
+    // Saves the updated user list back into browser storage
     localStorage.setItem("users", JSON.stringify(users));
     alert("Sign Up successful!");
     reset();

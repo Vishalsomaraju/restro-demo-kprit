@@ -12,6 +12,7 @@ import {
 import { vegMenu, nonVegMenu, eventsData } from "../data/menuData";
 import "./css/home.css";
 
+// Hand-picked dishes shown in the Home page slider
 const featuredDishes = [
   nonVegMenu[0],
   vegMenu[0],
@@ -22,19 +23,23 @@ const featuredDishes = [
 ];
 
 function Home() {
+  // Tracks which 3 featured dishes are currently visible in the slider
   const [slideIndex, setSlideIndex] = useState(0);
 
   const visibleCount = 3;
   const maxIndex = Math.max(0, featuredDishes.length - visibleCount);
 
+  // Moves the dish slider backward (or loops to the end)
   const handlePrev = () => {
     setSlideIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   };
 
+  // Moves the dish slider forward (or loops back to the start)
   const handleNext = () => {
     setSlideIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
 
+  // Picks only the 3 dishes that should be shown right now
   const visibleDishes = featuredDishes.slice(
     slideIndex,
     slideIndex + visibleCount
