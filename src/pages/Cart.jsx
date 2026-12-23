@@ -1,17 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
-import { ShoppingBag, ArrowRight, ArrowLeft, Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ShoppingBag, ArrowRight, ArrowLeft, Trash2, Mail } from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CartCard from "../components/CartCard";
 import { clearCart } from "../store/CartSlice";
 import "./css/cart.css";
 import QrCode from "react-qr-code";
+import emailjs from "@emailjs/browser";
 
 function Cart() {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   // Gets all items currently saved in the cart
   const items = useSelector((state) => state.cart);
 
@@ -23,11 +23,62 @@ function Cart() {
 
   // Adds up the total number of plates across all dishes in the cart
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  // Calculates the final bill amount by multiplying each dish price by its quantity
-  const grandTotal = items.reduce(
+  // Calculates the subtotal before extra fees
+  const subtotal = items.reduce(
     (sum, item) => sum + Number(item.price) * item.quantity,
     0,
   );
+
+  let shippingAmount = (8 / 100) * subtotal;
+  let grandTotal = subtotal + shippingAmount;
+
+  let taxAmount = (18 / 100) * grandTotal;
+  grandTotal += taxAmount;
+
+  let platformFee = (5 / 100) * grandTotal;
+  grandTotal += platformFee;
+
+  const [customerEmail, setCustomerEmail] = useState("");
+
+  const templateParams = {
+    order_id: "ORDER123",
+    orders: items.map((item) => ({
+      name: item.name,
+      price: (item.price * item.quantity).toFixed(2),
+      units: item.quantity,
+    })),
+    cost: {
+      subtotal: subtotal.toFixed(2),
+      shipping: shippingAmount.toFixed(2),
+      tax: taxAmount.toFixed(2),
+      platform: platformFee.toFixed(2),
+      total: grandTotal.toFixed(2),
+    },
+    email: customerEmail,
+  };
+
+  // Sends the order summary email via EmailJS when the user clicks Proceed to Checkout
+  let handleCheckout = () => {
+    if (!customerEmail.trim()) {
+      toast.error("Please enter your email address");
+      return;
+    }
+
+    emailjs
+      .send(
+        "service_iz0vg3f",
+        "template_z89jn0u",
+        templateParams,
+        "WhyXYoXotrOw41l11",
+      )
+      .then(() => {
+        alert("Email sent successfully");
+      })
+      .catch((error) => {
+        console.error("EmailJS error:", error);
+        alert("Email sending failed");
+      });
+  };
 
   return (
     <div className="cart-page">
@@ -51,13 +102,28 @@ function Cart() {
 
               <div className="cart-summary-rows">
                 <div className="cart-summary-row">
-                  <span>Total Items</span>
+                  <span>Total Items ({items.length} unique)</span>
                   <span>{totalItems}</span>
                 </div>
 
                 <div className="cart-summary-row">
-                  <span>Unique Plates</span>
-                  <span>{items.length}</span>
+                  <span>Subtotal</span>
+                  <span>₹{subtotal.toFixed(2)}</span>
+                </div>
+
+                <div className="cart-summary-row">
+                  <span>Shipping (8%)</span>
+                  <span>₹{shippingAmount.toFixed(2)}</span>
+                </div>
+
+                <div className="cart-summary-row">
+                  <span>Tax (18%)</span>
+                  <span>₹{taxAmount.toFixed(2)}</span>
+                </div>
+
+                <div className="cart-summary-row">
+                  <span>Platform Fee (5%)</span>
+                  <span>₹{platformFee.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -67,11 +133,25 @@ function Cart() {
                   ₹{grandTotal.toFixed(2)}
                 </span>
               </div>
+              <div className="cart-email-field">
+                <label htmlFor="customerEmail" className="cart-email-label">
+                  <Mail size={13} />
+                  <span>Email for order confirmation</span>
+                </label>
+                <input
+                  id="customerEmail"
+                  type="email"
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="cart-email-input"
+                />
+              </div>
 
               <button
                 type="button"
                 className="cart-checkout-btn"
-                onClick={() => navigate("/checkout")}
+                onClick={() => handleCheckout()}
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight size={16} />
@@ -94,11 +174,22 @@ function Cart() {
                 <ArrowLeft size={14} />
                 Continue Shopping
               </Link>
+
+              {/* Creates a scannable UPI payment QR code with the exact total bill */}
+              <div className="cart-qr-box">
+                <div className="cart-qr-frame">
+                  <QrCode
+                    value={`upi://pay?pa=7993779331@fam&pn=Coral%20Cove&tr=ORDER_ID&am=${grandTotal.toFixed(2)}&cu=INR`}
+                    size={132}
+                    bgColor="#ffffff"
+                    fgColor="#1a1a1a"
+                  />
+                </div>
+                <p className="cart-qr-caption">
+                  Scan UPI QR to pay ₹{grandTotal.toFixed(2)}
+                </p>
+              </div>
             </aside>
-            {/* Creates a scannable UPI payment QR code with the exact total bill */}
-            <QrCode
-              value={`upi://pay?pa=7993779331@fam&pn=Coral%20Cove&tr=ORDER_ID&am=${grandTotal.toFixed(2)}&cu=INR`}
-            />
           </div>
         ) : (
           <div className="cart-empty">

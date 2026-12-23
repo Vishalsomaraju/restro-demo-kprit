@@ -69,7 +69,7 @@ function Navbar({ cartCount = 0 }) {
           {loggedInUser ? (
             <>
               <span className="navbar-user-pill">
-                Welcome <span>{loggedInUser.username}</span>
+                Welcome, <span>{loggedInUser.username}</span>
               </span>
               <button onClick={handleLogout} className="navbar-cart-pill">
                 <User size={15} strokeWidth={1.7} />
