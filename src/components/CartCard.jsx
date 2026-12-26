@@ -16,6 +16,7 @@ function CartCard({ item, index }) {
   const price = Number(item.price);
   // Calculates the cost for this dish based on how many plates were ordered
   const itemTotal = price * quantity;
+  const plateNumber = String(index + 1).padStart(2, "0");
 
   // Completely removes this dish from the cart and shows a notice
   const handleRemove = () => {
@@ -39,18 +40,22 @@ function CartCard({ item, index }) {
   return (
     <article className="cart-item-card">
       <div className="cart-item-row">
+        {/* Left Framed Photo with frosted plate pill */}
         <div className="cart-item-media">
           <img src={item.image} alt={item.name} className="cart-item-img" />
+          <div className="cart-item-scrim" />
+          <span className="cart-item-plate-pill">Plate {plateNumber}</span>
         </div>
 
-        <div className="cart-item-body">
+        {/* Right Recessed Info Well */}
+        <div className="cart-item-well">
           <div className="cart-item-top">
-            <div>
-              <span className="cart-item-plate">
-                Plate {String(index + 1).padStart(2, "0")}
-              </span>
+            <div className="cart-item-heading">
+              {item.category && (
+                <span className="cart-item-category">{item.category}</span>
+              )}
               <h2 className="cart-item-name">{item.name}</h2>
-              <p className="cart-item-unit">₹{price.toFixed(2)} / item</p>
+              <p className="cart-item-unit">₹{price.toFixed(2)} each</p>
             </div>
 
             <button
@@ -59,7 +64,7 @@ function CartCard({ item, index }) {
               aria-label={`Remove ${item.name}`}
               className="cart-remove-btn"
             >
-              <Trash2 size={16} />
+              <Trash2 size={14} />
               <span className="cart-remove-label">Remove</span>
             </button>
           </div>
@@ -74,7 +79,7 @@ function CartCard({ item, index }) {
                   aria-label={`Decrease ${item.name} quantity`}
                   className="cart-qty-btn"
                 >
-                  <Minus size={16} />
+                  <Minus size={14} />
                 </button>
                 <p className="cart-qty-val">{quantity}</p>
                 <button
@@ -83,7 +88,7 @@ function CartCard({ item, index }) {
                   aria-label={`Increase ${item.name} quantity`}
                   className="cart-qty-btn"
                 >
-                  <Plus size={16} />
+                  <Plus size={14} />
                 </button>
               </div>
             </div>

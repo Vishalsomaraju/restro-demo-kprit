@@ -1,7 +1,7 @@
 .cart-page {
   background-color: var(--bg-cream);
   color: var(--ink);
-  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .cart-header {
@@ -103,13 +103,19 @@
 }
 
 .cart-summary {
-  border-radius: 1.25rem;
-  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 253, 247, 0.85);
   background: var(--glass-bg);
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
   padding: 1.75rem;
-  box-shadow: var(--glass-shadow);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.cart-summary:hover {
+  transform: scale(1.01);
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16);
 }
 
 @media (min-width: 1024px) {
@@ -161,7 +167,7 @@
 .cart-summary-grand-val {
   font-size: 1.5rem;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums slashed-zero;
 }
 
 .cart-email-field {
@@ -184,17 +190,15 @@
 .cart-email-input {
   width: 100%;
   box-sizing: border-box;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  background-color: rgba(255, 255, 255, 0.56);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 6px -4px rgba(26, 26, 26, 0.12);
+  border-radius: 0.875rem;
+  border: 1px solid rgba(255, 253, 247, 0.7);
+  background-color: rgba(235, 231, 218, 0.52);
+  box-shadow: var(--sculpt-well);
   padding: 0.6875rem 0.9375rem;
   font-size: 0.875rem;
   color: var(--ink);
   outline: none;
-  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  transition: transform 150ms var(--ease-out-expo), opacity 160ms ease;
 }
 
 .cart-email-input::placeholder {
@@ -212,6 +216,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
   gap: 0.5rem;
   border-radius: 9999px;
   background-color: var(--ink);
@@ -222,11 +227,14 @@
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--bg-cream);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  transition: transform 150ms var(--ease-out-expo), background-color 180ms ease;
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1);
 }
 
 .cart-checkout-btn:hover {
+  transform: scale(1.01);
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16);
   background-color: #35322c;
 }
 
@@ -240,12 +248,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 1px solid rgba(26, 26, 26, 0.2);
-  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(33, 31, 27, 0.2);
+  background: rgba(255, 253, 247, 0.45);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
   padding: 0.75rem 1.5rem;
   font-size: 0.75rem;
   font-weight: 500;
@@ -253,13 +263,15 @@
   letter-spacing: 0.14em;
   color: var(--ink-muted);
   cursor: pointer;
-  transition: transform 150ms var(--ease-out-expo), border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1);
 }
 
 .cart-clear-btn:hover {
-  border-color: rgba(185, 28, 28, 0.45);
-  background-color: rgba(185, 28, 28, 0.08);
-  color: #b91c1c;
+  transform: scale(1.01);
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16);
+  border-color: rgba(143, 45, 34, 0.45);
+  background-color: rgba(143, 45, 34, 0.08);
+  color: var(--status-error);
 }
 
 .cart-clear-btn:active {
@@ -337,13 +349,20 @@
 .cart-empty {
   padding: 5.5rem 1.5rem;
   text-align: center;
-  border-radius: 1.25rem;
-  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  corner-shape: squircle;
+  border: 1px solid rgba(255, 253, 247, 0.85);
   background: var(--glass-bg);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: var(--glass-shadow);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1);
   animation: fadeUp 450ms var(--ease-out-expo) both;
+}
+
+.cart-empty:hover {
+  transform: scale(1.01);
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16);
 }
 
 .cart-empty-icon {

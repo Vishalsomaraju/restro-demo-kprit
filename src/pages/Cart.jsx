@@ -9,6 +9,8 @@ import { clearCart } from "../store/CartSlice";
 import "./css/cart.css";
 import QrCode from "react-qr-code";
 import emailjs from "@emailjs/browser";
+import Swal from "sweetalert2";
+import confetti from "canvas-confetti";
 
 function Cart() {
   const dispatch = useDispatch();
@@ -72,11 +74,39 @@ function Cart() {
         "WhyXYoXotrOw41l11",
       )
       .then(() => {
-        alert("Email sent successfully");
+        Swal.fire({
+          icon: "success",
+
+          title: "✅ Order Placed!",
+          text: `Your order has been placed successfully.\nOrder ID: ${12345}`,
+
+          showConfirmButton: true,
+          confirmButtonText: "Ok",
+          confirmButtonColor: "purple",
+
+          timer: 5000,
+          timerProgressBar: true,
+        }).then(() => {
+          confetti({
+            shapes: [confetti.shapeFromText({ text: "🦋" })],
+            particleCount: 100,
+            spread: 70,
+          });
+        });
       })
       .catch((error) => {
         console.error("EmailJS error:", error);
-        alert("Email sending failed");
+        Swal.fire({
+          icon: "error",
+          title: "❌ Email Sending Failed",
+          text: "There was an error sending the email. Please try again later.",
+          showConfirmButton: true,
+          confirmButtonText: "Retry",
+          confirmButtonColor: "purple",
+
+          timer: 5000,
+          timerProgressBar: true,
+        });
       });
   };
 

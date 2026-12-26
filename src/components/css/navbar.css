@@ -52,7 +52,9 @@
   display: flex;
   align-items: center;
   gap: 0.4375rem;
+  white-space: nowrap;
   font-size: clamp(0.6875rem, 0.95vw, 0.75rem);
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--ink-muted);
@@ -60,13 +62,7 @@
   padding: 0.4375rem 0.875rem;
   border-radius: 9999px;
   border: 1px solid transparent;
-  transition:
-    transform 180ms var(--ease-out-expo),
-    color 200ms ease,
-    background-color 240ms ease,
-    border-color 240ms ease,
-    box-shadow 260ms var(--ease-out-expo),
-    backdrop-filter 240ms ease;
+  transition: transform 180ms var(--ease-out-expo), opacity 180ms ease;
 }
 
 .navbar-link:hover {
@@ -95,8 +91,8 @@
   font-size: clamp(0.625rem, 0.8vw, 0.6875rem);
   font-weight: 600;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  font-variant-numeric: tabular-nums slashed-zero;
+  transition: transform 160ms var(--ease-out-expo), opacity 160ms ease;
 }
 
 .navbar-link:hover .navbar-count-badge,
@@ -175,13 +171,15 @@
 .navbar-cart-pill {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   gap: 0.5rem;
-  border-radius: 9999px;
+  border-radius: 32px;
+  corner-shape: squircle;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
-  box-shadow: var(--glass-shadow);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
   padding: clamp(0.4375rem, 0.8vw, 0.5625rem) clamp(0.875rem, 1.4vw, 1.125rem);
   font-size: clamp(0.6875rem, 0.9vw, 0.75rem);
   font-weight: 500;
@@ -189,12 +187,14 @@
   letter-spacing: 0.12em;
   color: var(--ink);
   text-decoration: none;
-  font-variant-numeric: tabular-nums;
-  transition: transform 140ms var(--ease-out-expo), background 180ms ease, border-color 180ms ease, color 180ms ease;
+  font-variant-numeric: tabular-nums slashed-zero;
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1);
 }
 
 .navbar-cart-pill:hover {
-  background-color: var(--ink);
+  transform: scale(1.01);
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16);
+  background: var(--ink);
   border-color: var(--ink);
   color: var(--bg-cream);
 }
@@ -204,6 +204,7 @@
 }
 
 .navbar-mobile-btn {
+  position: relative;
   display: flex;
   height: 2.75rem;
   width: 2.75rem;
@@ -214,13 +215,21 @@
   background: var(--glass-bg);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
-  box-shadow: var(--glass-shadow);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
   color: var(--ink);
   cursor: pointer;
-  transition: transform 140ms var(--ease-out-expo), background 180ms ease, color 180ms ease;
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.navbar-mobile-btn::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
 }
 
 .navbar-mobile-btn:hover {
+  transform: scale(1.01);
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16);
   background-color: var(--ink);
   color: var(--bg-cream);
 }
@@ -261,15 +270,25 @@
   align-items: center;
   gap: 0.75rem;
   font-size: 0.875rem;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  padding: 0.25rem 0;
+  margin-inline: -0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
   color: var(--ink-muted);
   text-decoration: none;
-  transition: color 180ms ease;
+  transition: transform 150ms var(--ease-out-expo), opacity 160ms ease;
+}
+
+.navbar-drawer-link:hover {
+  background-color: rgba(255, 253, 247, 0.45);
+  color: var(--ink);
 }
 
 .navbar-drawer-link.is-active {
   color: var(--ink);
   font-weight: 500;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
 }

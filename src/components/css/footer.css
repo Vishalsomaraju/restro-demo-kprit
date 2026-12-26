@@ -4,6 +4,11 @@
   color: var(--bg-cream);
 }
 
+.footer-root :focus-visible {
+  outline: 2px solid var(--bg-cream);
+  outline-offset: 3px;
+}
+
 .footer-inner {
   max-width: 80rem;
   margin: 0 auto;

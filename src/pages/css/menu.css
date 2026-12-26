@@ -1,7 +1,7 @@
 .menu-page {
   background-color: var(--bg-cream);
   color: var(--ink);
-  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .menu-header {
