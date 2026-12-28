@@ -177,6 +177,95 @@
   gap: 0.4375rem;
 }
 
+.cart-coupon-field {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+}
+
+.cart-coupon-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-coupon-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 253, 247, 0.85);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 253, 247, 0.94) 0%,
+    rgba(235, 231, 218, 0.8) 100%
+  );
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 0.6875rem 1.125rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.cart-coupon-btn:hover {
+  transform: scale(1.01);
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-cream);
+}
+
+.cart-coupon-btn:active {
+  transform: scale(0.96);
+}
+
+.cart-coupon-badge {
+  margin-top: 0.875rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(44, 85, 52, 0.28);
+  background-color: rgba(44, 85, 52, 0.08);
+  padding: 0.75rem 0.875rem;
+  color: var(--status-success);
+}
+
+.cart-coupon-badge-icon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.cart-coupon-badge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.cart-coupon-badge-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.cart-coupon-badge-sub {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums slashed-zero;
+  opacity: 0.9;
+}
+
+.cart-discount-row {
+  color: var(--status-success);
+  font-weight: 500;
+}
+
 .cart-email-label {
   display: inline-flex;
   align-items: center;

@@ -1,7 +1,15 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { ShoppingBag, ArrowRight, ArrowLeft, Trash2, Mail } from "lucide-react";
+import {
+  ShoppingBag,
+  ArrowRight,
+  ArrowLeft,
+  Trash2,
+  Mail,
+  Tag,
+  CheckCircle2,
+} from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CartCard from "../components/CartCard";
@@ -11,6 +19,7 @@ import QrCode from "react-qr-code";
 import emailjs from "@emailjs/browser";
 import Swal from "sweetalert2";
 import confetti from "canvas-confetti";
+import { applyCoupon } from "../store/CouponSlice";
 
 function Cart() {
   const dispatch = useDispatch();
@@ -23,22 +32,33 @@ function Cart() {
     toast.info("Cart cleared");
   };
 
-  // Adds up the total number of plates across all dishes in the cart
+  let [coupon, setCoupon] = useState("");
+
+  let { code, discount, applied, message } = useSelector(
+    (globalState) => globalState.cupon,
+  );
+
+  // Total number of items
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  // Calculates the subtotal before extra fees
+
   const subtotal = items.reduce(
     (sum, item) => sum + Number(item.price) * item.quantity,
     0,
   );
 
   let shippingAmount = (8 / 100) * subtotal;
-  let grandTotal = subtotal + shippingAmount;
 
-  let taxAmount = (18 / 100) * grandTotal;
-  grandTotal += taxAmount;
+  let platformFee = (5 / 100) * (subtotal + shippingAmount);
 
-  let platformFee = (5 / 100) * grandTotal;
-  grandTotal += platformFee;
+  let amountBeforeCoupon = subtotal + shippingAmount + platformFee;
+
+  let couponDiscountAmount = (amountBeforeCoupon * discount) / 100;
+
+  let amountAfterDiscount = amountBeforeCoupon - couponDiscountAmount;
+
+  let taxAmount = (18 / 100) * amountAfterDiscount;
+
+  const grandTotal = amountAfterDiscount + taxAmount;
 
   const [customerEmail, setCustomerEmail] = useState("");
 
@@ -130,6 +150,42 @@ function Cart() {
             <aside className="cart-summary">
               <h2 className="cart-summary-title">Order Summary</h2>
 
+              <div className="cart-coupon-field">
+                <label htmlFor="couponCode" className="cart-email-label">
+                  <Tag size={13} />
+                  <span>Promo / Coupon Code</span>
+                </label>
+                <div className="cart-coupon-row">
+                  <input
+                    id="couponCode"
+                    type="text"
+                    value={coupon}
+                    onChange={(e) => setCoupon(e.target.value)}
+                    placeholder="Enter coupon code"
+                    className="cart-email-input"
+                  />
+                  <button
+                    type="button"
+                    className="cart-coupon-btn"
+                    onClick={() => dispatch(applyCoupon(coupon))}
+                  >
+                    Apply
+                  </button>
+                </div>
+              </div>
+
+              {applied && (
+                <div className="cart-coupon-badge" role="status">
+                  <CheckCircle2 size={15} className="cart-coupon-badge-icon" />
+                  <div className="cart-coupon-badge-text">
+                    <span className="cart-coupon-badge-title">{message}</span>
+                    <span className="cart-coupon-badge-sub">
+                      You saved ₹{couponDiscountAmount.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+              )}
+
               <div className="cart-summary-rows">
                 <div className="cart-summary-row">
                   <span>Total Items ({items.length} unique)</span>
@@ -147,13 +203,22 @@ function Cart() {
                 </div>
 
                 <div className="cart-summary-row">
-                  <span>Tax (18%)</span>
-                  <span>₹{taxAmount.toFixed(2)}</span>
-                </div>
-
-                <div className="cart-summary-row">
                   <span>Platform Fee (5%)</span>
                   <span>₹{platformFee.toFixed(2)}</span>
+                </div>
+
+                {applied && (
+                  <div className="cart-summary-row cart-discount-row">
+                    <span>
+                      Coupon ({code} &minus; {discount}%)
+                    </span>
+                    <span>&minus;₹{couponDiscountAmount.toFixed(2)}</span>
+                  </div>
+                )}
+
+                <div className="cart-summary-row">
+                  <span>Tax (18%)</span>
+                  <span>₹{taxAmount.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -163,6 +228,7 @@ function Cart() {
                   ₹{grandTotal.toFixed(2)}
                 </span>
               </div>
+
               <div className="cart-email-field">
                 <label htmlFor="customerEmail" className="cart-email-label">
                   <Mail size={13} />
