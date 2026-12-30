@@ -5,9 +5,11 @@
 }
 
 .menu-header {
-  max-width: 80rem;
+  width: 100%;
+  max-width: var(--container-max);
+  box-sizing: border-box;
   margin: 0 auto;
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) clamp(1.75rem, 3vw, 2.5rem);
   border-bottom: 1px solid var(--border-hairline);
   animation: fadeUp 450ms var(--ease-out-expo) both;
 }
@@ -60,15 +62,43 @@
 }
 
 .menu-grid-section {
-  max-width: 80rem;
+  width: 100%;
+  max-width: var(--container-max);
+  box-sizing: border-box;
   margin: 0 auto;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem) clamp(3rem, 5vw, 4.5rem);
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) clamp(3rem, 5vw, 4.5rem);
 }
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  column-gap: clamp(1.25rem, 2.5vw, 2rem);
-  row-gap: clamp(1.75rem, 3vw, 2.5rem);
-  animation: fadeUp 550ms var(--ease-out-expo) 90ms both;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+.menu-grid-item {
+  grid-column: span 4;
+}
+
+@media (min-width: 640px) {
+  .menu-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .menu-grid-item {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .menu-grid-item {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 1440px) {
+  .menu-grid-item {
+    grid-column: span 3;
+  }
 }

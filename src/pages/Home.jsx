@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -10,6 +10,8 @@ import {
   Calendar,
 } from "lucide-react";
 import { vegMenu, nonVegMenu, eventsData } from "../data/menuData";
+import WebGLHeroCanvas from "../components/WebGLHeroCanvas";
+import { useStaggerReveal } from "../lib/useStaggerReveal";
 import "./css/home.css";
 
 // Hand-picked dishes shown in the Home page slider
@@ -25,9 +27,40 @@ const featuredDishes = [
 function Home() {
   // Tracks which 3 featured dishes are currently visible in the slider
   const [slideIndex, setSlideIndex] = useState(0);
+  const heroImgRef = useRef(null);
+  const [featuredRef, featuredVisible] = useStaggerReveal();
+  const [aboutRef, aboutVisible] = useStaggerReveal();
+  const [eventsRef, eventsVisible] = useStaggerReveal();
 
   const visibleCount = 3;
   const maxIndex = Math.max(0, featuredDishes.length - visibleCount);
+
+  // Scroll-linked subtle parallax on the hero photograph (transform-only, 60fps)
+  useEffect(() => {
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    let rafId = 0;
+    const updateParallax = () => {
+      if (heroImgRef.current) {
+        const y = Math.min(window.scrollY * 0.14, 72);
+        heroImgRef.current.style.transform = `translate3d(0, ${y}px, 0) scale(1.06)`;
+      }
+      rafId = 0;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateParallax);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   // Moves the dish slider backward (or loops to the end)
   const handlePrev = () => {
@@ -42,20 +75,22 @@ function Home() {
   // Picks only the 3 dishes that should be shown right now
   const visibleDishes = featuredDishes.slice(
     slideIndex,
-    slideIndex + visibleCount
+    slideIndex + visibleCount,
   );
 
   return (
     <div className="home-page">
-      {/* Hero */}
+      {/* Hero with WebGL coastal caustic overlay */}
       <section className="home-hero-wrap">
         <div className="home-hero-card">
           <img
+            ref={heroImgRef}
             src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1600&q=85"
             alt="Chilled oysters and champagne at Coral Cove"
             fetchPriority="high"
             className="home-hero-img"
           />
+          <WebGLHeroCanvas />
           <div className="home-hero-scrim" />
 
           <div className="home-hero-content">
@@ -73,7 +108,7 @@ function Home() {
             </p>
 
             <div className="home-hero-actions">
-              <Link to="/veg" className="home-btn-glass">
+              <Link to="/veg" className="home-btn-accent">
                 <Leaf size={14} />
                 <span>Veg Menu (20)</span>
               </Link>
@@ -94,8 +129,8 @@ function Home() {
         </div>
       </section>
 
-      {/* Signature Creations Carousel */}
-      <section className="home-section">
+      {/* Signature Creations Carousel (12-column grid) */}
+      <section ref={featuredRef} className="home-section">
         <div className="home-section-head">
           <div>
             <p className="home-eyebrow">Seasonal Selection</p>
@@ -125,14 +160,15 @@ function Home() {
           </div>
         </div>
 
-        <div className="home-featured-grid">
-          {visibleDishes.map((dish) => {
+        <div className="grid-12 home-featured-grid">
+          {visibleDishes.map((dish, idx) => {
             const isVeg = dish.id.startsWith("v-");
             return (
               <Link
                 key={dish.id}
                 to={isVeg ? "/veg" : "/nonveg"}
-                className="home-featured-card"
+                style={{ "--stagger": idx }}
+                className={`home-featured-card reveal-item ${featuredVisible ? "is-visible" : ""}`}
               >
                 <div className="home-featured-media">
                   <img
@@ -157,11 +193,14 @@ function Home() {
         </div>
       </section>
 
-      {/* About Split */}
-      <section className="home-about-band">
+      {/* About Split (12-column grid) */}
+      <section ref={aboutRef} className="home-about-band">
         <div className="home-about-inner">
-          <div className="home-about-grid">
-            <div className="home-about-col-img">
+          <div className="grid-12 home-about-grid">
+            <div
+              style={{ "--stagger": 0 }}
+              className={`home-about-col-img reveal-item ${aboutVisible ? "is-visible" : ""}`}
+            >
               <div className="home-about-media">
                 <img
                   src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"
@@ -172,7 +211,10 @@ function Home() {
               </div>
             </div>
 
-            <div className="home-about-col-text">
+            <div
+              style={{ "--stagger": 2 }}
+              className={`home-about-col-text reveal-item ${aboutVisible ? "is-visible" : ""}`}
+            >
               <p className="home-eyebrow">Philosophy</p>
               <h2 className="home-heading">
                 About{" "}
@@ -185,19 +227,22 @@ function Home() {
                 palates, our kitchen crafts an equal 20-dish botanical
                 repertoire alongside 20 coastal &amp; wood-fired classics.
               </p>
-              <Link to="/aboutus" className="home-story-btn">
-                <span>Our Story</span>
-                <ArrowUpRight size={14} />
+              <Link to="/veg" className="home-story-btn">
+                <span>Explore Menu</span>
+                <ArrowUpRight size={14} className="micro-nudge" />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Events */}
-      <section className="home-section">
-        <div className="home-events-grid">
-          <div className="home-events-intro">
+      {/* Events (12-column grid) */}
+      <section ref={eventsRef} className="home-section">
+        <div className="grid-12 home-events-grid">
+          <div
+            style={{ "--stagger": 0 }}
+            className={`home-events-intro reveal-item ${eventsVisible ? "is-visible" : ""}`}
+          >
             <p className="home-eyebrow">Gatherings</p>
             <h2 className="home-heading">
               Coral Cove
@@ -210,7 +255,10 @@ function Home() {
             </p>
           </div>
 
-          <div className="home-events-list">
+          <div
+            style={{ "--stagger": 2 }}
+            className={`home-events-list reveal-item ${eventsVisible ? "is-visible" : ""}`}
+          >
             {eventsData.map((ev) => (
               <div key={ev.id} className="home-event-row">
                 <div className="home-event-info">

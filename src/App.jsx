@@ -2,6 +2,7 @@ import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
 import Home from "./pages/Home";
 import Veg from "./pages/Veg";
 import NonVeg from "./pages/NonVeg";
@@ -36,6 +37,7 @@ function App() {
     // Connects each URL path (like /veg or /cart) to the page that should appear on screen
     <BrowserRouter>
       <div className="app-shell">
+        <ScrollProgress />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
