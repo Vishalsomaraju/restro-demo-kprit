@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import {
   Menu,
@@ -27,7 +27,18 @@ function Navbar({ cartCount = 0 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Checks browser storage to see if a user is currently signed in
-  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  const [loggedInUser, setLoggedInUser] = useState(() =>
+    JSON.parse(localStorage.getItem("loggedInUser")),
+  );
+
+  // Keeps the navbar username in sync when profile fields are edited
+  useEffect(() => {
+    const syncUser = () => {
+      setLoggedInUser(JSON.parse(localStorage.getItem("loggedInUser")));
+    };
+    window.addEventListener("userUpdated", syncUser);
+    return () => window.removeEventListener("userUpdated", syncUser);
+  }, []);
 
   // Signs the user out by clearing their saved login info and refreshing the page
   function handleLogout() {
@@ -68,9 +79,9 @@ function Navbar({ cartCount = 0 }) {
         <div className="navbar-controls">
           {loggedInUser ? (
             <>
-              <span className="navbar-user-pill">
+              <Link to="/profile" className="navbar-user-pill">
                 Welcome, <span>{loggedInUser.username}</span>
-              </span>
+              </Link>
               <button onClick={handleLogout} className="navbar-cart-pill">
                 <User size={15} strokeWidth={1.7} />
                 <span>Sign Out</span>
